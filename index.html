@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Космические события — календарь неба</title>
+<meta name="description" content="Затмения, метеорные потоки, кометы, парады планет: когда и откуда на Земле их видно. Работает офлайн.">
+<meta name="theme-color" content="#0b1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🌌</span>
+    <h1>Космические события</h1>
+  </div>
+  <nav class="month-nav">
+    <button id="prevMonth" class="nav-btn" aria-label="Предыдущий месяц">◀</button>
+    <button id="monthTitle" class="month-title" title="Выбрать месяц и год">
+      <span id="monthTitleText"></span> <span class="month-caret">▾</span>
+    </button>
+    <button id="nextMonth" class="nav-btn" aria-label="Следующий месяц">▶</button>
+    <div id="monthPicker" class="month-picker" hidden>
+      <div class="mp-year-row">
+        <button id="mpPrevYear" class="nav-btn" aria-label="Год назад">◀</button>
+        <input id="mpYear" type="number" min="1900" max="2100" inputmode="numeric">
+        <button id="mpNextYear" class="nav-btn" aria-label="Год вперёд">▶</button>
+      </div>
+      <div class="mp-months" id="mpMonths"></div>
+      <button id="mpToday" class="mp-today">Сегодня</button>
+    </div>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="map-pane">
+    <div class="map-toolbar">
+      <div class="seg" role="tablist">
+        <button id="mode3d" class="seg-btn active">🌐 Глобус</button>
+        <button id="mode2d" class="seg-btn">🗺 Карта</button>
+      </div>
+      <button id="geoBtn" class="chip chip-action" title="Определить моё местоположение">📍 Я здесь</button>
+    </div>
+    <div class="map-wrap">
+      <canvas id="map"></canvas>
+    </div>
+    <div id="zoneLabel" class="zone-label"></div>
+    <div class="map-hint">Глобус можно вращать. Нажмите на карту, чтобы указать точку наблюдения.</div>
+  </section>
+
+  <section class="list-pane">
+    <div class="filters">
+      <div class="chip-row" id="instrumentFilters">
+        <button class="chip active" data-inst="eye">👁 Глаз</button>
+        <button class="chip active" data-inst="binoculars">🔎 Бинокль</button>
+        <button class="chip active" data-inst="telescope">🔭 Телескоп</button>
+      </div>
+      <label class="visible-toggle" id="visibleToggleWrap" hidden>
+        <input type="checkbox" id="onlyVisible">
+        <span>Только видимые из моей точки</span>
+      </label>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Все расчёты выполняются на вашем устройстве (алгоритмы Ж. Меёса) и работают офлайн.
+  Зоны видимости приблизительны: учитывайте погоду, рельеф и городскую засветку.
+  Время указано в вашем часовом поясе. ⚠️ На Солнце — только через сертифицированный солнечный фильтр.</p>
+</footer>
+
+<script src="js/bundle.js" defer></script>
+</body>
+</html>
